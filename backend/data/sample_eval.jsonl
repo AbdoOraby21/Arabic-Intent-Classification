@@ -1,0 +1,24 @@
+{"question": "ما هو التعلم العميق؟", "intent": "definition"}
+{"question": "ما معنى كلمة «النحو» في اللغة العربية؟", "intent": "definition"}
+{"question": "كيف تعمل الخلايا الشمسية؟", "intent": "explanation"}
+{"question": "اشرح كيف يتم تشفير البيانات عبر بروتوكول HTTPS.", "intent": "explanation"}
+{"question": "ما الفرق بين السكريات البسيطة والمعقدة؟", "intent": "comparison"}
+{"question": "قارن بين لغة بايثون ولغة جافا من حيث سهولة التعلم.", "intent": "comparison"}
+{"question": "لماذا تتغير ألوان أوراق الأشجار في الخريف؟", "intent": "cause"}
+{"question": "ما سبب حدوث الزلازل؟", "intent": "cause"}
+{"question": "كيف أحجز تذكرة قطار عبر الإنترنت؟", "intent": "procedure"}
+{"question": "ما خطوات إعداد بيئة افتراضية في بايثون؟", "intent": "procedure"}
+{"question": "أعطني مثالًا على بيت شعر من العصر العباسي.", "intent": "example"}
+{"question": "مثال على استخدام القاموس في بايثون.", "intent": "example"}
+{"question": "من هو مؤلف كتاب «مقدمة ابن خلدون»؟", "intent": "fact"}
+{"question": "كم عدد أيام السنة الهجرية تقريبًا؟", "intent": "fact"}
+{"question": "هل تعتقد أن العمل عن بُعد أفضل من العمل المكتبي؟", "intent": "opinion"}
+{"question": "ما تقييمك لتجربة التعليم الإلكتروني؟", "intent": "opinion"}
+{"question": "ما ناتج جمع 245 و 378؟", "intent": "math"}
+{"question": "أوجد مساحة مستطيل طوله 8 وعرضه 5.", "intent": "math"}
+{"question": "اكتب دالة بايثون تعكس ترتيب عناصر قائمة.", "intent": "code"}
+{"question": "كيف أتصل بقاعدة بيانات PostgreSQL من بايثون؟", "intent": "code"}
+{"question": "ترجم «الوقت من ذهب» إلى الإنجليزية.", "intent": "translation"}
+{"question": "ما الترجمة العربية لكلمة resilience؟", "intent": "translation"}
+{"question": "مرحبًا، هل يمكنك مساعدتي في شيء؟", "intent": "other"}
+{"question": "اكتب فقرة تعريفية عن نفسك.", "intent": "other"}
