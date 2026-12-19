@@ -34,12 +34,10 @@ frontend/dist/
 *.pth
 *.ckpt
 
-# Datasets and generated data artifacts
+# Datasets: processed data, splits, reports and results ARE tracked (small, needed to reproduce).
+# Only the huge originals/archives below are ignored.
 dataset/AAFAQ_Dataset_utf_formatted.csv
 dataset/raw/
-dataset/processed/*.csv
-dataset/splits/
-dataset/reports/
 *.arrow
 doi_10_5061_dryad_9w0vt4brx__v20250717/
 doi_10_5061_dryad_9w0vt4brx__v20250717.zip
@@ -47,10 +45,10 @@ doi_10_5061_dryad_9w0vt4brx__v20250717.zip
 # Trained models and experiment outputs
 models/
 *.joblib
-results/
 
 # OS / editor
 .DS_Store
 Thumbs.db
 .idea/
 .vscode/
+dataset/splits/*_encoded.csv
