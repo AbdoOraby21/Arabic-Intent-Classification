@@ -1,0 +1,78 @@
+{
+    "num_classes": 14,
+    "label_source": "Original Arabic AAFAQ Intent labels",
+    "id_to_intent": {
+        "0": {
+            "arabic": "معلوماتي",
+            "english": "Informational"
+        },
+        "1": {
+            "arabic": "تفسير",
+            "english": "Interpretation"
+        },
+        "2": {
+            "arabic": "شرح",
+            "english": "Explanation"
+        },
+        "3": {
+            "arabic": "رأي",
+            "english": "Opinion"
+        },
+        "4": {
+            "arabic": "اقتراح",
+            "english": "Suggestion"
+        },
+        "5": {
+            "arabic": "مقارنة",
+            "english": "Comparison"
+        },
+        "6": {
+            "arabic": "اختيار",
+            "english": "Selection"
+        },
+        "7": {
+            "arabic": "حساب",
+            "english": "Calculation"
+        },
+        "8": {
+            "arabic": "تعريف",
+            "english": "Definition"
+        },
+        "9": {
+            "arabic": "تخطيط",
+            "english": "Planning"
+        },
+        "10": {
+            "arabic": "إعراب",
+            "english": "Grammatical Analysis"
+        },
+        "11": {
+            "arabic": "ترتيب",
+            "english": "Ordering"
+        },
+        "12": {
+            "arabic": "استدلال",
+            "english": "Inference"
+        },
+        "13": {
+            "arabic": "تنبؤ",
+            "english": "Prediction"
+        }
+    },
+    "intent_to_id": {
+        "معلوماتي": 0,
+        "تفسير": 1,
+        "شرح": 2,
+        "رأي": 3,
+        "اقتراح": 4,
+        "مقارنة": 5,
+        "اختيار": 6,
+        "حساب": 7,
+        "تعريف": 8,
+        "تخطيط": 9,
+        "إعراب": 10,
+        "ترتيب": 11,
+        "استدلال": 12,
+        "تنبؤ": 13
+    }
+}
