@@ -1,0 +1,17 @@
+{
+    "experiment": "reviewed_36",
+    "dataset": "aafaq_clean_reviewed.csv",
+    "applied_label_changes": 36,
+    "best_model": "word_char_svc_balanced",
+    "selection_metric": "validation_macro_f1",
+    "validation_macro_f1": 0.8646532134056012,
+    "num_classes": 14,
+    "train_samples": 3314,
+    "validation_samples": 663,
+    "test_samples": 663,
+    "total_samples": 4640,
+    "random_state": 42,
+    "test_used_for_training": false,
+    "test_used_for_selection": false,
+    "test_evaluated": false
+}

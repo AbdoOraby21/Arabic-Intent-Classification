@@ -94,6 +94,30 @@ class LLMEngine:
 
         return response
 
+    def score_labels(self, messages, labels, length_normalize=False):
+        """Log-prob of each label string as the assistant answer (rank classification)."""
+        from src.scoring import score_candidates, pick
+
+        if not self.loaded:
+            self.load_model()
+
+        prompt_ids = self.tokenizer.apply_chat_template(
+            messages,
+            tokenize=True,
+            add_generation_prompt=True,
+            enable_thinking=False,
+        )
+        if hasattr(prompt_ids, "input_ids"):
+            prompt_ids = prompt_ids["input_ids"]
+        candidates = [
+            self.tokenizer(label, add_special_tokens=False)["input_ids"]
+            for label in labels
+        ]
+        scores = score_candidates(
+            self.model, prompt_ids, candidates, length_normalize
+        )
+        return pick(labels, scores)
+
 
 if __name__ == "__main__":
 
