@@ -1,0 +1,922 @@
+[
+  {
+    "sample_id": 359,
+    "question": "اعربْ الجملةَ التاليةَ: \"القلمُ جديدٌ.\"",
+    "intent": 0,
+    "intent_ar": "إعراب",
+    "intent_en": "Parsing",
+    "source": "original"
+  },
+  {
+    "sample_id": 364,
+    "question": "اعربْ الجملةَ التاليةَ: \"الكتابُ مفيدٌ.\"",
+    "intent": 0,
+    "intent_ar": "إعراب",
+    "intent_en": "Parsing",
+    "source": "original"
+  },
+  {
+    "sample_id": 377,
+    "question": "اعربْ الجملة التالية: \"يذهبُ الطالبُ إلى المدرسةِ.\"",
+    "intent": 0,
+    "intent_ar": "إعراب",
+    "intent_en": "Parsing",
+    "source": "original"
+  },
+  {
+    "sample_id": 352,
+    "question": "اعرب كلمة \"الدرس\" في الجملة التالية: \"المعلم يشرح الدرس.\"",
+    "intent": 0,
+    "intent_ar": "إعراب",
+    "intent_en": "Parsing",
+    "source": "added"
+  },
+  {
+    "sample_id": 3734,
+    "question": "اعرب الجملة: \"العلماء يدرسون الظواهر الطبيعية.\"",
+    "intent": 0,
+    "intent_ar": "إعراب",
+    "intent_en": "Parsing",
+    "source": "added"
+  },
+  {
+    "sample_id": 3603,
+    "question": "اعرب الجملة: \"النجاح في العمل يعتمد على التعاون.\"",
+    "intent": 0,
+    "intent_ar": "إعراب",
+    "intent_en": "Parsing",
+    "source": "added"
+  },
+  {
+    "sample_id": 351,
+    "question": "اعرب الجملة الآتية: \"أنا أقرأ كتابًا ممتعًا\".",
+    "intent": 0,
+    "intent_ar": "إعراب",
+    "intent_en": "Parsing",
+    "source": "added"
+  },
+  {
+    "sample_id": 4458,
+    "question": "اعرب جملة \"الطالب مجتهد.\"",
+    "intent": 0,
+    "intent_ar": "إعراب",
+    "intent_en": "Parsing",
+    "source": "added"
+  },
+  {
+    "sample_id": 3424,
+    "question": "هل يُستخدم الفلين في صناعة الزجاجات؟",
+    "intent": 1,
+    "intent_ar": "اختيار",
+    "intent_en": "Selection",
+    "source": "original"
+  },
+  {
+    "sample_id": 3659,
+    "question": "هل يمكن للتكنولوجيا أن تحل جميع مشاكل الإنسان؟",
+    "intent": 1,
+    "intent_ar": "اختيار",
+    "intent_en": "Selection",
+    "source": "original"
+  },
+  {
+    "sample_id": 3455,
+    "question": "هل كانت الأشرطة المستعادة قابلة لإضافة لون إليها لتحسين الصورة أم أنها بقيت بالأبيض والأسود؟",
+    "intent": 1,
+    "intent_ar": "اختيار",
+    "intent_en": "Selection",
+    "source": "added"
+  },
+  {
+    "sample_id": 613,
+    "question": "أيتغير لون أوراق الأشجار في الخريف؟",
+    "intent": 1,
+    "intent_ar": "اختيار",
+    "intent_en": "Selection",
+    "source": "added"
+  },
+  {
+    "sample_id": 628,
+    "question": "أيمكن للنباتات أن تنمو بدون ماء؟",
+    "intent": 1,
+    "intent_ar": "اختيار",
+    "intent_en": "Selection",
+    "source": "added"
+  },
+  {
+    "sample_id": 3453,
+    "question": "هل هناك علاقة بين الخوف أو الاضطرابات النفسية والشيب؟",
+    "intent": 1,
+    "intent_ar": "اختيار",
+    "intent_en": "Selection",
+    "source": "added"
+  },
+  {
+    "sample_id": 599,
+    "question": "أيتكون اللبن من بروتينات ودهون؟",
+    "intent": 1,
+    "intent_ar": "اختيار",
+    "intent_en": "Selection",
+    "source": "added"
+  },
+  {
+    "sample_id": 601,
+    "question": "أيتغذى الدب القطبي على اللحوم؟",
+    "intent": 1,
+    "intent_ar": "اختيار",
+    "intent_en": "Selection",
+    "source": "added"
+  },
+  {
+    "sample_id": 3620,
+    "question": "استنتج ماذا سيحدث إذا توقفت الأمطار في منطقة زراعية لعدة سنوات.",
+    "intent": 2,
+    "intent_ar": "استدلال",
+    "intent_en": "Inference",
+    "source": "original"
+  },
+  {
+    "sample_id": 151,
+    "question": "استنتج العلاقة بين الكتلة والتسارع استنادًا إلى القانون الثاني لنيوتن في الحركة، الذي ينص على F = ma.",
+    "intent": 2,
+    "intent_ar": "استدلال",
+    "intent_en": "Inference",
+    "source": "added"
+  },
+  {
+    "sample_id": 145,
+    "question": "استنتج لماذا رفض أبو الحسن الرماني فكرة الصرفة.",
+    "intent": 2,
+    "intent_ar": "استدلال",
+    "intent_en": "Inference",
+    "source": "added"
+  },
+  {
+    "sample_id": 4320,
+    "question": "استنتج كيف يؤثر الاحتباس الحراري على مستويات البحار.",
+    "intent": 2,
+    "intent_ar": "استدلال",
+    "intent_en": "Inference",
+    "source": "added"
+  },
+  {
+    "sample_id": 142,
+    "question": "استنتج الأهمية التي يمثلها التاريخ الإسلامي للمسلمين.",
+    "intent": 2,
+    "intent_ar": "استدلال",
+    "intent_en": "Inference",
+    "source": "added"
+  },
+  {
+    "sample_id": 139,
+    "question": "استنتج بعض المخاطر التي يواجهها القطاع الزراعي في الأردن.",
+    "intent": 2,
+    "intent_ar": "استدلال",
+    "intent_en": "Inference",
+    "source": "added"
+  },
+  {
+    "sample_id": 149,
+    "question": "استنتج النتيجة المتوقعة للتغيرات المناخية على النظم البيئية.",
+    "intent": 2,
+    "intent_ar": "استدلال",
+    "intent_en": "Inference",
+    "source": "added"
+  },
+  {
+    "sample_id": 3752,
+    "question": "استنتج التأثير المحتمل لزيادة استخدام السيارات الكهربائية على استهلاك الوقود الأحفوري.",
+    "intent": 2,
+    "intent_ar": "استدلال",
+    "intent_en": "Inference",
+    "source": "added"
+  },
+  {
+    "sample_id": 3861,
+    "question": "بم يمكن تحسين الأداء الرياضي؟",
+    "intent": 3,
+    "intent_ar": "اقتراح",
+    "intent_en": "Suggestion",
+    "source": "original"
+  },
+  {
+    "sample_id": 4135,
+    "question": "كيف يمكن تعزيز الوعي المالي لدى الشباب؟",
+    "intent": 3,
+    "intent_ar": "اقتراح",
+    "intent_en": "Suggestion",
+    "source": "original"
+  },
+  {
+    "sample_id": 387,
+    "question": "اقترح وسيلة للتخفيف من ازدحام المرور في المدينة.",
+    "intent": 3,
+    "intent_ar": "اقتراح",
+    "intent_en": "Suggestion",
+    "source": "added"
+  },
+  {
+    "sample_id": 404,
+    "question": "اقترحْ فيلمًا للعرض.",
+    "intent": 3,
+    "intent_ar": "اقتراح",
+    "intent_en": "Suggestion",
+    "source": "added"
+  },
+  {
+    "sample_id": 456,
+    "question": "اقترحْ أنشطة لتعزيز التواصل بين الثقافات.",
+    "intent": 3,
+    "intent_ar": "اقتراح",
+    "intent_en": "Suggestion",
+    "source": "added"
+  },
+  {
+    "sample_id": 4262,
+    "question": "فيم تكمن أهمية التسامح في بناء المجتمعات؟",
+    "intent": 3,
+    "intent_ar": "اقتراح",
+    "intent_en": "Suggestion",
+    "source": "added"
+  },
+  {
+    "sample_id": 3931,
+    "question": "بم تُحسن العلاقات العامة للشركات؟",
+    "intent": 3,
+    "intent_ar": "اقتراح",
+    "intent_en": "Suggestion",
+    "source": "added"
+  },
+  {
+    "sample_id": 3576,
+    "question": "أنى يمكنك العثور على أفضل المصادر لدراسة الفلسفة الحديثة؟",
+    "intent": 3,
+    "intent_ar": "اقتراح",
+    "intent_en": "Suggestion",
+    "source": "added"
+  },
+  {
+    "sample_id": 484,
+    "question": "إلامَ تسعى في حياتِك المهنية؟",
+    "intent": 4,
+    "intent_ar": "تخطيط",
+    "intent_en": "Planning",
+    "source": "original"
+  },
+  {
+    "sample_id": 503,
+    "question": "إلامَ تسعى في تحقيقِ نجاحِك؟",
+    "intent": 4,
+    "intent_ar": "تخطيط",
+    "intent_en": "Planning",
+    "source": "original"
+  },
+  {
+    "sample_id": 575,
+    "question": "إلامَ يسعى البحث العلمي؟",
+    "intent": 4,
+    "intent_ar": "تخطيط",
+    "intent_en": "Planning",
+    "source": "original"
+  },
+  {
+    "sample_id": 536,
+    "question": "إلامَ ترمي جهود التنمية المستدامة؟",
+    "intent": 4,
+    "intent_ar": "تخطيط",
+    "intent_en": "Planning",
+    "source": "added"
+  },
+  {
+    "sample_id": 474,
+    "question": "إلامَ تُخططُ بعدَ التخرج؟",
+    "intent": 4,
+    "intent_ar": "تخطيط",
+    "intent_en": "Planning",
+    "source": "added"
+  },
+  {
+    "sample_id": 538,
+    "question": "إلامَ تؤول الأوضاع الاقتصادية؟",
+    "intent": 4,
+    "intent_ar": "تخطيط",
+    "intent_en": "Planning",
+    "source": "added"
+  },
+  {
+    "sample_id": 547,
+    "question": "إلامَ تشير التنبؤات الجوية؟",
+    "intent": 4,
+    "intent_ar": "تخطيط",
+    "intent_en": "Planning",
+    "source": "added"
+  },
+  {
+    "sample_id": 583,
+    "question": "إلامَ تهدف السياسة التعليمية الجديدة؟",
+    "intent": 4,
+    "intent_ar": "تخطيط",
+    "intent_en": "Planning",
+    "source": "added"
+  },
+  {
+    "sample_id": 1002,
+    "question": "رتِّبْ الكلمات في الجملة التالية: \"المدرسة، إلى، الطالب، يذهب.\"",
+    "intent": 5,
+    "intent_ar": "ترتيب",
+    "intent_en": "Ordering",
+    "source": "original"
+  },
+  {
+    "sample_id": 934,
+    "question": "رتبْ الأرقامَ الآتيةَ تنازلياً: 50، 68، 20، 90، 40، 53، 69، 41، 16",
+    "intent": 5,
+    "intent_ar": "ترتيب",
+    "intent_en": "Ordering",
+    "source": "original"
+  },
+  {
+    "sample_id": 939,
+    "question": "رتبْ الكلماتَ التاليةَ: \"العصفورُ يطيرُ.\"",
+    "intent": 5,
+    "intent_ar": "ترتيب",
+    "intent_en": "Ordering",
+    "source": "added"
+  },
+  {
+    "sample_id": 959,
+    "question": "رتب الأعداد التالية من الأصغر إلى الأكبر: 3, 5, 6, 1, 9, 4",
+    "intent": 5,
+    "intent_ar": "ترتيب",
+    "intent_en": "Ordering",
+    "source": "added"
+  },
+  {
+    "sample_id": 940,
+    "question": "رتبْ الكلماتَ التاليةَ: \"الطفلُ يضحكُ.\"",
+    "intent": 5,
+    "intent_ar": "ترتيب",
+    "intent_en": "Ordering",
+    "source": "added"
+  },
+  {
+    "sample_id": 937,
+    "question": "رتبْ الكلماتَ التاليةَ: \"سريعةٌ السيارةُ.\"",
+    "intent": 5,
+    "intent_ar": "ترتيب",
+    "intent_en": "Ordering",
+    "source": "added"
+  },
+  {
+    "sample_id": 941,
+    "question": "رتبْ الكلماتَ الآتية: \"المعلمُ الدرسَ يشرحُ.\"",
+    "intent": 5,
+    "intent_ar": "ترتيب",
+    "intent_en": "Ordering",
+    "source": "added"
+  },
+  {
+    "sample_id": 960,
+    "question": "رتب الألوان التالية من اللون الأخف إلى اللون الأغمق: الوردي، الأصفر، الأزرق الداكن.",
+    "intent": 5,
+    "intent_ar": "ترتيب",
+    "intent_en": "Ordering",
+    "source": "added"
+  },
+  {
+    "sample_id": 2568,
+    "question": "ما هو انسداد الرئة؟",
+    "intent": 6,
+    "intent_ar": "تعريف",
+    "intent_en": "Definition",
+    "source": "original"
+  },
+  {
+    "sample_id": 1156,
+    "question": "عرّفْ الصحةَ.",
+    "intent": 6,
+    "intent_ar": "تعريف",
+    "intent_en": "Definition",
+    "source": "original"
+  },
+  {
+    "sample_id": 1171,
+    "question": "عرّفْ الطبيعة.",
+    "intent": 6,
+    "intent_ar": "تعريف",
+    "intent_en": "Definition",
+    "source": "added"
+  },
+  {
+    "sample_id": 1169,
+    "question": "عرّفْ السعادةَ.",
+    "intent": 6,
+    "intent_ar": "تعريف",
+    "intent_en": "Definition",
+    "source": "added"
+  },
+  {
+    "sample_id": 1166,
+    "question": "عرّفْ العائلةَ.",
+    "intent": 6,
+    "intent_ar": "تعريف",
+    "intent_en": "Definition",
+    "source": "added"
+  },
+  {
+    "sample_id": 1162,
+    "question": "عرّفْ الموسيقى.",
+    "intent": 6,
+    "intent_ar": "تعريف",
+    "intent_en": "Definition",
+    "source": "added"
+  },
+  {
+    "sample_id": 3602,
+    "question": "عرف مفهوم \"الثقافة التنظيمية\" في بيئة العمل.",
+    "intent": 6,
+    "intent_ar": "تعريف",
+    "intent_en": "Definition",
+    "source": "added"
+  },
+  {
+    "sample_id": 3733,
+    "question": "عرف مصطلح \"الاستدامة البيئية\".",
+    "intent": 6,
+    "intent_ar": "تعريف",
+    "intent_en": "Definition",
+    "source": "added"
+  },
+  {
+    "sample_id": 2277,
+    "question": "لماذا نظرية داروين تعد من ركائز علم الأحياء الحديث؟",
+    "intent": 7,
+    "intent_ar": "تفسير",
+    "intent_en": "Reasoning_and_Causation",
+    "source": "original"
+  },
+  {
+    "sample_id": 2248,
+    "question": "لماذا فوائد المشمش تجعله غذاء مثالي؟",
+    "intent": 7,
+    "intent_ar": "تفسير",
+    "intent_en": "Reasoning_and_Causation",
+    "source": "original"
+  },
+  {
+    "sample_id": 1973,
+    "question": "لماذا تسعى السعودية الغنية بالنفط لامتلاك طاقة نووية؟",
+    "intent": 7,
+    "intent_ar": "تفسير",
+    "intent_en": "Reasoning_and_Causation",
+    "source": "added"
+  },
+  {
+    "sample_id": 2220,
+    "question": "لماذا نصاب بنزلات الأنفلونزا؟",
+    "intent": 7,
+    "intent_ar": "تفسير",
+    "intent_en": "Reasoning_and_Causation",
+    "source": "added"
+  },
+  {
+    "sample_id": 2130,
+    "question": "لماذا شهدت السياحة في آسيا رواجاً كبيرًا؟",
+    "intent": 7,
+    "intent_ar": "تفسير",
+    "intent_en": "Reasoning_and_Causation",
+    "source": "added"
+  },
+  {
+    "sample_id": 2036,
+    "question": "لماذا توجد الجبال وتحدث الزلازل والبراكين والتسونامي؟",
+    "intent": 7,
+    "intent_ar": "تفسير",
+    "intent_en": "Reasoning_and_Causation",
+    "source": "added"
+  },
+  {
+    "sample_id": 2302,
+    "question": "لماذا أشكال الزهور متعددة ومختلفة؟",
+    "intent": 7,
+    "intent_ar": "تفسير",
+    "intent_en": "Reasoning_and_Causation",
+    "source": "added"
+  },
+  {
+    "sample_id": 1844,
+    "question": "لمَ تحبُّ التصويرَ الفوتوغرافي؟",
+    "intent": 7,
+    "intent_ar": "تفسير",
+    "intent_en": "Reasoning_and_Causation",
+    "source": "added"
+  },
+  {
+    "sample_id": 1928,
+    "question": "لماذا ستصبح العملات غير ضرورية إذا تبنى العالم اقتصادًا يعتمد على تبادل الخدمات؟",
+    "intent": 7,
+    "intent_ar": "تفسير",
+    "intent_en": "Reasoning_and_Causation",
+    "source": "added"
+  },
+  {
+    "sample_id": 1282,
+    "question": "علِّلْ اهتمامَكَ بالصحة.",
+    "intent": 7,
+    "intent_ar": "تفسير",
+    "intent_en": "Reasoning_and_Causation",
+    "source": "added"
+  },
+  {
+    "sample_id": 3585,
+    "question": "إلام يمكن أن يؤدي استمرار التدهور البيئي؟",
+    "intent": 8,
+    "intent_ar": "تنبؤ",
+    "intent_en": "Prediction",
+    "source": "original"
+  },
+  {
+    "sample_id": 3649,
+    "question": "إلام يمكن أن يؤدي استمرار التغير المناخي؟",
+    "intent": 8,
+    "intent_ar": "تنبؤ",
+    "intent_en": "Prediction",
+    "source": "added"
+  },
+  {
+    "sample_id": 2946,
+    "question": "ماذا تتوقع أن يحدث في المستقبل القريب فيما يتعلق بتكنولوجيا الذكاء الاصطناعي؟",
+    "intent": 8,
+    "intent_ar": "تنبؤ",
+    "intent_en": "Prediction",
+    "source": "added"
+  },
+  {
+    "sample_id": 3574,
+    "question": "أيان يمكن أن يتسبب التغير المناخي في حدوث كوارث طبيعية؟",
+    "intent": 8,
+    "intent_ar": "تنبؤ",
+    "intent_en": "Prediction",
+    "source": "added"
+  },
+  {
+    "sample_id": 3545,
+    "question": "إلام يمكن أن تؤدي زيادة الاعتماد على الذكاء الاصطناعي؟",
+    "intent": 8,
+    "intent_ar": "تنبؤ",
+    "intent_en": "Prediction",
+    "source": "added"
+  },
+  {
+    "sample_id": 12,
+    "question": "احسبْ عددَ الساعاتِ التي درستَها.",
+    "intent": 9,
+    "intent_ar": "حساب",
+    "intent_en": "Calculation",
+    "source": "original"
+  },
+  {
+    "sample_id": 60,
+    "question": "احسبْ محيط دائرة نصف قطرها 7 سم.",
+    "intent": 9,
+    "intent_ar": "حساب",
+    "intent_en": "Calculation",
+    "source": "added"
+  },
+  {
+    "sample_id": 5,
+    "question": "احسب النسبة المئوية للعدد 25 من بين العدد الإجمالي 100.",
+    "intent": 9,
+    "intent_ar": "حساب",
+    "intent_en": "Calculation",
+    "source": "added"
+  },
+  {
+    "sample_id": 1,
+    "question": "احسب مجموع الأعداد التالية: 5 + 8 + 12 + 3",
+    "intent": 9,
+    "intent_ar": "حساب",
+    "intent_en": "Calculation",
+    "source": "added"
+  },
+  {
+    "sample_id": 4295,
+    "question": "احسب المسافة بين الأرض والقمر في متوسط المسافة.",
+    "intent": 9,
+    "intent_ar": "حساب",
+    "intent_en": "Calculation",
+    "source": "added"
+  },
+  {
+    "sample_id": 70,
+    "question": "احسبْ الكتلة المولية لمركب يحتوي على 2 ذرة هيدروجين و1 ذرة أكسجين.",
+    "intent": 9,
+    "intent_ar": "حساب",
+    "intent_en": "Calculation",
+    "source": "added"
+  },
+  {
+    "sample_id": 66,
+    "question": "احسبْ الزمن اللازم لتجفيف قطعة قماش وزنها 500 غرام عند تعرضها لأشعة الشمس المباشرة.",
+    "intent": 9,
+    "intent_ar": "حساب",
+    "intent_en": "Calculation",
+    "source": "added"
+  },
+  {
+    "sample_id": 65,
+    "question": "احسبْ قيمة المقاومة الكلية عند توصيل مقاومتين متساويتين بالتوازي.",
+    "intent": 9,
+    "intent_ar": "حساب",
+    "intent_en": "Calculation",
+    "source": "added"
+  },
+  {
+    "sample_id": 335,
+    "question": "أعرب عن مشاعرك نحو الفنون الموسيقية.",
+    "intent": 10,
+    "intent_ar": "رأي",
+    "intent_en": "Opinion",
+    "source": "original"
+  },
+  {
+    "sample_id": 826,
+    "question": "بمَ تفضِّلُ الكتابة؟",
+    "intent": 10,
+    "intent_ar": "رأي",
+    "intent_en": "Opinion",
+    "source": "original"
+  },
+  {
+    "sample_id": 832,
+    "question": "بمَ تُفضلُ الاستماعَ للموسيقى؟",
+    "intent": 10,
+    "intent_ar": "رأي",
+    "intent_en": "Opinion",
+    "source": "original"
+  },
+  {
+    "sample_id": 2866,
+    "question": "ماذا تظنُّ عن الطقسِ اليوم؟",
+    "intent": 10,
+    "intent_ar": "رأي",
+    "intent_en": "Opinion",
+    "source": "added"
+  },
+  {
+    "sample_id": 1635,
+    "question": "كيفَ تُحافظُ على علاقاتِك؟",
+    "intent": 10,
+    "intent_ar": "رأي",
+    "intent_en": "Opinion",
+    "source": "added"
+  },
+  {
+    "sample_id": 1657,
+    "question": "ماذا لو كانت هناك حيوانات تستطيع تغيير شكلها؟",
+    "intent": 10,
+    "intent_ar": "رأي",
+    "intent_en": "Opinion",
+    "source": "added"
+  },
+  {
+    "sample_id": 655,
+    "question": "إذا كان بإمكانك العيش في أي عصر جيولوجي، أي عصر ستختار؟",
+    "intent": 10,
+    "intent_ar": "رأي",
+    "intent_en": "Opinion",
+    "source": "added"
+  },
+  {
+    "sample_id": 760,
+    "question": "أينَ تُحبُّ قضاءَ وقتِ الفراغ؟",
+    "intent": 10,
+    "intent_ar": "رأي",
+    "intent_en": "Opinion",
+    "source": "added"
+  },
+  {
+    "sample_id": 234,
+    "question": "اشرحْ كيفية عمل الطائرة.",
+    "intent": 11,
+    "intent_ar": "شرح",
+    "intent_en": "Explanation_and_Description",
+    "source": "original"
+  },
+  {
+    "sample_id": 4881,
+    "question": "كيف يعمل المفاعل النووي لتوليد الكهرباء؟",
+    "intent": 11,
+    "intent_ar": "شرح",
+    "intent_en": "Explanation_and_Description",
+    "source": "added"
+  },
+  {
+    "sample_id": 1019,
+    "question": "الشاي يحتوي على مادة الكافيين.",
+    "intent": 11,
+    "intent_ar": "شرح",
+    "intent_en": "Explanation_and_Description",
+    "source": "added"
+  },
+  {
+    "sample_id": 2982,
+    "question": "ماذا يحدث عند تكثيف البخار؟",
+    "intent": 11,
+    "intent_ar": "شرح",
+    "intent_en": "Explanation_and_Description",
+    "source": "added"
+  },
+  {
+    "sample_id": 1707,
+    "question": "كيف خضعت مصر لحكم محمد علي باشا؟",
+    "intent": 11,
+    "intent_ar": "شرح",
+    "intent_en": "Explanation_and_Description",
+    "source": "added"
+  },
+  {
+    "sample_id": 3481,
+    "question": "وضح رأي عبد القاهر الجرجاني في إعجاز القرآن.",
+    "intent": 11,
+    "intent_ar": "شرح",
+    "intent_en": "Explanation_and_Description",
+    "source": "added"
+  },
+  {
+    "sample_id": 1741,
+    "question": "كيف ينمو الأناناس؟",
+    "intent": 11,
+    "intent_ar": "شرح",
+    "intent_en": "Explanation_and_Description",
+    "source": "added"
+  },
+  {
+    "sample_id": 1037,
+    "question": "الزجاج يمكن أن ينكسر بسهولة.",
+    "intent": 11,
+    "intent_ar": "شرح",
+    "intent_en": "Explanation_and_Description",
+    "source": "added"
+  },
+  {
+    "sample_id": 3894,
+    "question": "علام يعتمد تحسين جودة التعليم في المدارس؟",
+    "intent": 11,
+    "intent_ar": "شرح",
+    "intent_en": "Explanation_and_Description",
+    "source": "added"
+  },
+  {
+    "sample_id": 1786,
+    "question": "كيف يتم تنظيم الصيادلة في معظم السلطات القضائية؟",
+    "intent": 11,
+    "intent_ar": "شرح",
+    "intent_en": "Explanation_and_Description",
+    "source": "added"
+  },
+  {
+    "sample_id": 1145,
+    "question": "عدِّدْ فوائد الموسيقى.",
+    "intent": 12,
+    "intent_ar": "معلوماتي",
+    "intent_en": "Informational",
+    "source": "original"
+  },
+  {
+    "sample_id": 4401,
+    "question": "ما هي المكونات الأساسية للخلية البشرية؟",
+    "intent": 12,
+    "intent_ar": "معلوماتي",
+    "intent_en": "Informational",
+    "source": "original"
+  },
+  {
+    "sample_id": 1123,
+    "question": "عدِّدْ أنواع الفنون التشكيلية.",
+    "intent": 12,
+    "intent_ar": "معلوماتي",
+    "intent_en": "Informational",
+    "source": "original"
+  },
+  {
+    "sample_id": 3077,
+    "question": "متى سقطت مملكة غرناطة؟",
+    "intent": 12,
+    "intent_ar": "معلوماتي",
+    "intent_en": "Informational",
+    "source": "added"
+  },
+  {
+    "sample_id": 738,
+    "question": "أي نهر بُني عبره جسرٌ سابقاً في العصر الروماني؟",
+    "intent": 12,
+    "intent_ar": "معلوماتي",
+    "intent_en": "Informational",
+    "source": "added"
+  },
+  {
+    "sample_id": 1517,
+    "question": "فيمَ تقضي أوقاتَ فراغِك؟",
+    "intent": 12,
+    "intent_ar": "معلوماتي",
+    "intent_en": "Informational",
+    "source": "added"
+  },
+  {
+    "sample_id": 1384,
+    "question": "عمَ يتحدث الكتاب المدرسي؟",
+    "intent": 12,
+    "intent_ar": "معلوماتي",
+    "intent_en": "Informational",
+    "source": "added"
+  },
+  {
+    "sample_id": 1542,
+    "question": "كم مستخدم لدي تويتر؟",
+    "intent": 12,
+    "intent_ar": "معلوماتي",
+    "intent_en": "Informational",
+    "source": "added"
+  },
+  {
+    "sample_id": 4273,
+    "question": "أين يقع برج إيفل؟",
+    "intent": 12,
+    "intent_ar": "معلوماتي",
+    "intent_en": "Informational",
+    "source": "added"
+  },
+  {
+    "sample_id": 3234,
+    "question": "من هو إسحاق نيوتن؟",
+    "intent": 12,
+    "intent_ar": "معلوماتي",
+    "intent_en": "Informational",
+    "source": "added"
+  },
+  {
+    "sample_id": 3639,
+    "question": "قارن بين المناخ في المناطق الاستوائية والمناطق الصحراوية.",
+    "intent": 13,
+    "intent_ar": "مقارنة",
+    "intent_en": "Comparison",
+    "source": "original"
+  },
+  {
+    "sample_id": 3381,
+    "question": "ميِّزْ بين الطباعة التقليدية والطباعة ثلاثية الأبعاد.",
+    "intent": 13,
+    "intent_ar": "مقارنة",
+    "intent_en": "Comparison",
+    "source": "added"
+  },
+  {
+    "sample_id": 4742,
+    "question": "فيم يختلف الاقتصاد الرأسمالي عن الاقتصاد الاشتراكي؟",
+    "intent": 13,
+    "intent_ar": "مقارنة",
+    "intent_en": "Comparison",
+    "source": "added"
+  },
+  {
+    "sample_id": 3372,
+    "question": "ميِّزْ بين السياسة الداخلية والسياسة الخارجية.",
+    "intent": 13,
+    "intent_ar": "مقارنة",
+    "intent_en": "Comparison",
+    "source": "added"
+  },
+  {
+    "sample_id": 1527,
+    "question": "فيمَ تختلف أنواع النباتات؟",
+    "intent": 13,
+    "intent_ar": "مقارنة",
+    "intent_en": "Comparison",
+    "source": "added"
+  },
+  {
+    "sample_id": 4326,
+    "question": "بين الفرق بين نظرية النسبية العامة والخاصة.",
+    "intent": 13,
+    "intent_ar": "مقارنة",
+    "intent_en": "Comparison",
+    "source": "added"
+  },
+  {
+    "sample_id": 3358,
+    "question": "ميِّزْ بين التعليم الرسمي وغير الرسمي.",
+    "intent": 13,
+    "intent_ar": "مقارنة",
+    "intent_en": "Comparison",
+    "source": "added"
+  },
+  {
+    "sample_id": 2830,
+    "question": "ما الفرق بين الكتاب الإلكتروني والكتاب المطبوع؟",
+    "intent": 13,
+    "intent_ar": "مقارنة",
+    "intent_en": "Comparison",
+    "source": "added"
+  }
+]
