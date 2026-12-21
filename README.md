@@ -1,124 +1,124 @@
-# Arabic Intent Classification
+# Task: Update All Project README Files
 
-Intent classification of Modern Standard Arabic questions with a Large Language
-Model, built on the **AAFAQ** Arabic question dataset, together with a
-FastAPI + React web platform for interactive analysis.
+You are working on the Arabic Intent AI project.
 
-> **Status:** the model / evaluation code is being replaced. This repository
-> currently contains the dataset artifacts and the web platform
-> (`backend/` + `frontend/`). The new model integration will be added here.
+Your task is to review and update ALL existing README.md files so they accurately document the latest implementation and project structure.
 
----
+## 1. Inspect Before Editing
 
-## Table of Contents
+- Inspect the complete project structure.
+- Find every existing README.md file in the root, backend, frontend, and other relevant directories.
+- Read the actual source code, configuration files, dependencies, API routes, model artifacts, and frontend implementation.
+- Use the latest available implementation as the source of truth.
+- Do not assume features exist just because they were planned.
 
-- [Project Overview](#project-overview)
-- [Repository Structure](#repository-structure)
-- [Dataset](#dataset)
-- [Intent Classes](#intent-classes)
-- [Interactive Web Platform](#interactive-web-platform)
-- [Installation and Usage](#installation-and-usage)
-- [Technologies Used](#technologies-used)
-- [Acknowledgments and References](#acknowledgments-and-references)
+## 2. Root README.md
 
----
+Create a professional project overview containing:
 
-## Project Overview
+- Project title and description.
+- Main objectives and supported functionality.
+- System architecture.
+- Technologies and frameworks.
+- Project directory structure.
+- Model artifacts and their roles.
+- Installation and setup instructions.
+- Environment configuration.
+- How to run the backend and frontend.
+- API overview.
+- Available prediction methods.
+- Example usage and sample prediction response.
+- Current implementation status and known limitations.
 
-Understanding *what a user is actually asking* is a prerequisite for any Arabic
-question-answering, search, tutoring, or assistant system. Arabic adds
-difficulty through its morphology, optional diacritics, and the way the same
-interrogative word can signal very different goals (a `كيف` question can be a
-request for a mechanism, an opinion, a suggestion, or a factual lookup).
+## 3. Backend README.md
 
-The goal is to assign an Arabic question to one of 14 intent classes drawn from
-the AAFAQ framework using an LLM (zero-shot / few-shot prompting), and to
-inspect predictions, experiments, confusion matrices and history through a web
-dashboard.
+Document the actual backend implementation:
 
-## Repository Structure
+- Python version and dependencies.
+- Virtual environment setup.
+- Environment variables.
+- Local model loading and initialization.
+- Model artifact filenames and configuration.
+- Prediction endpoints and request/response schemas.
+- Validation and error handling.
+- Database and prediction history.
+- API documentation URL.
+- Running the backend.
+- Running tests.
 
-```
-.
-├── dataset/
-│   ├── processed/aafaq_clean.csv          # cleaned questions (4,640 rows)
-│   └── mappings/intent_mapping.json       # intent ID -> label mapping
-├── backend/                               # FastAPI service
-├── frontend/                              # React + TypeScript dashboard
-└── README.md
-```
+Document the local model accurately:
+- `intent_model.pt`
+- `intent_classifier.py`
+- `nlp_utils.py`
+- `intent_mapping_provisional.json`
+- `few_shot_examples_v3.json`
 
-## Dataset
+Inspect the actual implementation to confirm which files are required at runtime.
 
-**AAFAQ** (Arabic Analytical Framework for Advanced Questions) is an open-domain
-benchmark of Modern Standard Arabic questions annotated across multiple
-linguistic and cognitive dimensions.
+Important: `intent_model.pt` is a Scikit-learn/Joblib artifact, not a PyTorch neural-network checkpoint. Do not describe it as a PyTorch model.
 
-| Property | Value |
-| --- | --- |
-| Original dataset size | **5,009** questions |
-| Cleaned dataset size | **4,640** questions |
-| Intent classes | **14** |
+## 4. Frontend README.md
 
-**Links**
+Document:
 
-- Paper: <https://www.nature.com/articles/s41597-025-05688-0>
-- Dataset (Dryad): <https://datadryad.org/dataset/doi:10.5061/dryad.9w0vt4brx>
-- Original repository: <https://github.com/Mohanad-Deif/AAFAQ-Dataset>
+- Framework and dependencies.
+- Installation instructions.
+- Environment variables and API base URL.
+- Development and production commands.
+- Arabic RTL and English LTR support, if confirmed in the code.
+- Language switching and theme functionality, if implemented.
+- Prediction interface and supported methods.
+- Result display: predicted intent, confidence, top predictions, explanation, and retrieved examples.
+- Backend integration.
+- Error and loading states.
 
-The cleaned file contains unique question texts only (duplicates removed from the
-5,009 raw records). The raw dataset, train/test splits and generated reports are
-git-ignored; download the original data from the links above if you need them.
+## 5. Important Technical Accuracy
 
-## Intent Classes
+The current local prediction integration uses a traditional Scikit-learn classifier with 14 intent categories.
 
-The classes are the 14 AAFAQ intent IDs. The label names in
-`dataset/mappings/intent_mapping.json` are **operational interpretations** and
-should be verified before being treated as official class names. The most
-frequent class is *Informational* (2,132 of 5,009 raw questions); some classes
-(e.g. *Prediction*) are very rare, so per-class metrics for them are unstable.
+Do NOT describe this classifier as Qwen, an LLM, or a Transformer.
 
-## Interactive Web Platform
+If the project also contains Zero-shot or Few-shot LLM functionality, document it separately only after verifying the actual implementation and configuration.
 
-- **`backend/`** — FastAPI service with prediction, history, experiments and
-  analytics endpoints, SQLAlchemy persistence, and a provider-agnostic
-  OpenAI-compatible LLM client. It uses its own 12-class demonstration taxonomy
-  (`app/data/taxonomy.py`). See `backend/README.md`.
-- **`frontend/`** — React + TypeScript + Vite dashboard (Arabic-first RTL with
-  English translation, dark/light themes) for the playground, model comparison,
-  history, experiments and analytics. See `frontend/README.md`.
+Use the exact Arabic and English intent labels from the actual mapping used by the running backend. Do not substitute an older or provisional mapping without verifying it.
 
-## Installation and Usage
+## 6. Verification
 
-```powershell
-# Backend
-cd backend
-pip install -r requirements.txt
-copy .env.example .env   # then edit values (LLM_BASE_URL, LLM_MODEL, ...)
-uvicorn app.main:app --reload --port 8000
+- Verify every command against the actual package/configuration files.
+- Verify endpoint paths against the actual FastAPI routes.
+- Verify filenames and directory paths.
+- Do not invent screenshots, URLs, test results, performance metrics, or completed features.
+- Distinguish implemented, tested, and planned features.
 
-# Frontend
-cd frontend
-npm install
-copy .env.example .env   # set VITE_API_BASE_URL=http://localhost:8000
-npm run dev
-```
+The latest available execution evidence indicates:
+- Backend tests: 53 passed.
+- Local model loading and a sample prediction succeeded.
+- Frontend typecheck and production build succeeded.
+- Backend started successfully on port 8000.
+- Full browser-based end-to-end verification must only be marked complete if you actually verify it.
 
-## Technologies Used
+## 7. Documentation Quality
 
-| Area | Technology |
-| --- | --- |
-| Dataset | AAFAQ |
-| Web backend | FastAPI, Uvicorn, Pydantic, SQLAlchemy |
-| Web frontend | React, TypeScript, Vite, Tailwind CSS, TanStack Query, Recharts |
+- Write professional, clear English.
+- Use Markdown headings, tables, code blocks, and useful links.
+- Add a clear Quick Start section.
+- Keep the documentation consistent across all README files.
+- Avoid unnecessary repetition.
+- Do not include private paths from the developer's machine.
+- Do not expose secrets, API keys, tokens, or personal information.
 
-## Acknowledgments and References
+## 8. Restrictions
 
-This project uses the **AAFAQ** dataset and framework. All credit for the
-dataset and taxonomy belongs to its authors.
+- Documentation changes only.
+- Do not modify Python, TypeScript, JavaScript, configuration, model, or dataset files.
+- Do not retrain or replace the model.
+- Do not rename or delete any files.
+- Preserve useful existing documentation and update outdated sections instead of blindly replacing everything.
 
-- Paper: Essam, M., Deif, M., Algamdi, S. A., & Elgohary, R. *A Benchmark Arabic
-  Dataset for Arabic Question Classification using AAFAQ Framework.*
-  Scientific Data 12:1444 (2025). <https://doi.org/10.1038/s41597-025-05688-0>
-- Dataset: <https://datadryad.org/dataset/doi:10.5061/dryad.9w0vt4brx>
-- Original repository: <https://github.com/Mohanad-Deif/AAFAQ-Dataset>
+At the end, provide a report listing:
+1. Every README file updated.
+2. Main changes made in each file.
+3. Any missing information that prevented accurate documentation.
+4. Any inconsistencies discovered between the README files and the actual implementation.
+
+Do not claim the task is complete until all relevant README files have been reviewed and updated.
