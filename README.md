@@ -12,7 +12,7 @@ Your task is to review and update ALL existing README.md files so they accuratel
 - Use the latest available implementation as the source of truth.
 - Do not assume features exist just because they were planned.
 
-## 2. Root README.md
+## 2. Root README.md.
 
 Create a professional project overview containing:
 
