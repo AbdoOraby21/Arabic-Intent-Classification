@@ -1,124 +1,96 @@
-# Task: Update All Project README Files
+# Arabic Question Intent Classification
 
-You are working on the Arabic Intent AI project.
+Classifying Modern Standard Arabic questions into 14 intents — تفسير, شرح, معلوماتي, رأي, مقارنة, تعريف, اقتراح, اختيار, حساب, تخطيط, ترتيب, إعراب, استدلال, تنبؤ — on the AAFAQ question set.
 
-Your task is to review and update ALL existing README.md files so they accurately document the latest implementation and project structure.
+The project is both a study in how far simple methods get on Arabic question classification and a working application around the best of them.
 
-## 1. Inspect Before Editing
+## The model
 
-- Inspect the complete project structure.
-- Find every existing README.md file in the root, backend, frontend, and other relevant directories.
-- Read the actual source code, configuration files, dependencies, API routes, model artifacts, and frontend implementation.
-- Use the latest available implementation as the source of truth.
-- Do not assume features exist just because they were planned.
+The trained classifier is fully offline and uses no pretrained model:
 
-## 2. Root README.md.
+1. **Arabic normalisation and light rule-based stemming** (`src/nlp_utils.py`) — diacritic and tatweel removal, alef/ya/ta-marbuta unification, stopword handling, plus structural cue tokens that mark question openings (هل, لماذا, كيف, قارن …).
+2. **TF-IDF features** — word n-grams, character n-grams and the structural tokens, concatenated.
+3. **Multinomial logistic regression** with balanced class weights.
 
-Create a professional project overview containing:
+The same module keeps a TF-IDF cosine retrieval index, which supplies the nearest reference questions shown with a prediction and the support set for the few-shot prompt builder.
 
-- Project title and description.
-- Main objectives and supported functionality.
-- System architecture.
-- Technologies and frameworks.
-- Project directory structure.
-- Model artifacts and their roles.
-- Installation and setup instructions.
-- Environment configuration.
-- How to run the backend and frontend.
-- API overview.
-- Available prediction methods.
-- Example usage and sample prediction response.
-- Current implementation status and known limitations.
+## Baselines it is measured against
 
-## 3. Backend README.md
+`src/baselines.py` implements the comparison systems in one place:
 
-Document the actual backend implementation:
+| System | What it is |
+| --- | --- |
+| Zero-shot v1 | Original particle rules: first question particle maps to an intent |
+| Zero-shot v2 | Improved hand-written rules, no training and no examples |
+| Curated few-shot kNN | kNN over the 115 curated examples in `few_shot_examples_v3.json` only |
+| Few-shot kNN v2 | kNN (K=15) over the whole leak-free reference set in the richer feature space |
+| RAG v1 | Original split-based retrieval voting, kept for comparison |
 
-- Python version and dependencies.
-- Virtual environment setup.
-- Environment variables.
-- Local model loading and initialization.
-- Model artifact filenames and configuration.
-- Prediction endpoints and request/response schemas.
-- Validation and error handling.
-- Database and prediction history.
-- API documentation URL.
-- Running the backend.
-- Running tests.
+## Results
 
-Document the local model accurately:
-- `intent_model.pt`
-- `intent_classifier.py`
-- `nlp_utils.py`
-- `intent_mapping_provisional.json`
-- `few_shot_examples_v3.json`
+From `evaluation_summary.txt`: 5,009 questions, 14 intents, a stratified 1,500-question test set (seed 42), and a leak-free reference set after removing 190 rows that duplicated test text.
 
-Inspect the actual implementation to confirm which files are required at runtime.
+| System | Accuracy | Macro-F1 | Weighted-F1 |
+| --- | --- | --- | --- |
+| Zero-shot v1 (particle rules) | 71.07% | 0.5167 | 0.6701 |
+| Zero-shot v2 (improved rules) | 89.73% | 0.8081 | 0.8958 |
+| Few-shot, 115 curated examples | 64.53% | 0.5581 | 0.6688 |
+| Few-shot kNN v2 (K=15) | 85.67% | 0.8038 | 0.8579 |
+| **Full model (TF-IDF + logistic regression)** | **95.47%** | **0.8808** | **0.9541** |
 
-Important: `intent_model.pt` is a Scikit-learn/Joblib artifact, not a PyTorch neural-network checkpoint. Do not describe it as a PyTorch model.
+Full model, additional numbers: top-3 accuracy 99.13%, grouped 5-fold cross-validation on the reference set 95.60% accuracy / 0.9272 macro-F1. Per-intent precision, recall and F1 for every system are in `evaluation_summary.txt`.
 
-## 4. Frontend README.md
+Two honest caveats, both stated in that file: `تنبؤ` has 8 questions in the whole dataset and `استدلال` 26, so their F1 (and macro-F1) swing on a single question; and the zero-shot v2 rules were written after looking at the dataset's question openings, so their score is slightly optimistic.
 
-Document:
+## The application
 
-- Framework and dependencies.
-- Installation instructions.
-- Environment variables and API base URL.
-- Development and production commands.
-- Arabic RTL and English LTR support, if confirmed in the code.
-- Language switching and theme functionality, if implemented.
-- Prediction interface and supported methods.
-- Result display: predicted intent, confidence, top predictions, explanation, and retrieved examples.
-- Backend integration.
-- Error and loading states.
+- **`backend/`** — FastAPI service. Classifies a question, stores predictions, runs dataset-based evaluation experiments, and serves analytics over stored data. SQLite by default (`sqlite:///./arabic_intent.db`), PostgreSQL through `DATABASE_URL`. Prediction runs either the rule-based zero-shot classifier or the few-shot classifier, both able to call an OpenAI-compatible LLM endpoint configured through environment variables; an optional API key guards the routes.
+- **`frontend/`** — React dashboard with a playground for a single question, an experiments list and detail view, a method comparison page with metric charts and a confusion matrix, prediction history, and settings. Bilingual interface (Arabic/English) with light and dark themes.
 
-## 5. Important Technical Accuracy
+## Stack
 
-The current local prediction integration uses a traditional Scikit-learn classifier with 14 intent categories.
+| Layer | Choice |
+| --- | --- |
+| Model | Python, scikit-learn (TF-IDF, logistic regression), NumPy, pandas, joblib |
+| Backend | FastAPI, Pydantic v2, SQLAlchemy, Uvicorn, pytest |
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS 4, TanStack Query, React Router, Recharts, Framer Motion |
 
-Do NOT describe this classifier as Qwen, an LLM, or a Transformer.
+## Run it
 
-If the project also contains Zero-shot or Few-shot LLM functionality, document it separately only after verifying the actual implementation and configuration.
+**Offline model and evaluation** — needs the AAFAQ dataset CSV next to the scripts:
 
-Use the exact Arabic and English intent labels from the actual mapping used by the running backend. Do not substitute an older or provisional mapping without verifying it.
+```bash
+cd src
+pip install scikit-learn numpy pandas joblib
+python baselines.py    # score every baseline
+python evaluate.py     # train the full model, write the reports
+```
 
-## 6. Verification
+**Backend:**
 
-- Verify every command against the actual package/configuration files.
-- Verify endpoint paths against the actual FastAPI routes.
-- Verify filenames and directory paths.
-- Do not invent screenshots, URLs, test results, performance metrics, or completed features.
-- Distinguish implemented, tested, and planned features.
+```bash
+cd backend
+pip install -r requirements.txt
+cp .env.example .env    # set DATABASE_URL and, if you want LLM predictions, the LLM_* variables
+uvicorn app.main:app --reload
+```
 
-The latest available execution evidence indicates:
-- Backend tests: 53 passed.
-- Local model loading and a sample prediction succeeded.
-- Frontend typecheck and production build succeeded.
-- Backend started successfully on port 8000.
-- Full browser-based end-to-end verification must only be marked complete if you actually verify it.
+API under `http://127.0.0.1:8000/api/v1`, interactive docs at `/docs`. Tests: `pytest`.
 
-## 7. Documentation Quality
+**Frontend:**
 
-- Write professional, clear English.
-- Use Markdown headings, tables, code blocks, and useful links.
-- Add a clear Quick Start section.
-- Keep the documentation consistent across all README files.
-- Avoid unnecessary repetition.
-- Do not include private paths from the developer's machine.
-- Do not expose secrets, API keys, tokens, or personal information.
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-## 8. Restrictions
+## Layout
 
-- Documentation changes only.
-- Do not modify Python, TypeScript, JavaScript, configuration, model, or dataset files.
-- Do not retrain or replace the model.
-- Do not rename or delete any files.
-- Preserve useful existing documentation and update outdated sections instead of blindly replacing everything.
-
-At the end, provide a report listing:
-1. Every README file updated.
-2. Main changes made in each file.
-3. Any missing information that prevented accurate documentation.
-4. Any inconsistencies discovered between the README files and the actual implementation.
-
-Do not claim the task is complete until all relevant README files have been reviewed and updated.
+```
+src/         model, baselines, evaluation, JSON assets
+backend/     FastAPI app: api/ services/ database/ tests/
+frontend/    React dashboard
+dataset/     cleaned AAFAQ subset, intent mapping, evaluation results
+evaluation_summary.txt
+```
