@@ -1,0 +1,124 @@
+================================================================================================
+   PROJECT 6: Arabic Question Intent Classification - Full Evaluation
+================================================================================================
+Dataset size:                         5009 questions, 14 intents
+Test set:                             1500 questions (stratified, seed 42 - same as v1)
+Reference set (original / leak-free): 3509 / 3319 questions
+Leakage found in v1:                  161 test questions had an identical text in the reference set;
+                                      190 reference rows removed
+Identical texts with conflicting labels: 9 groups (see dataset_label_conflicts.csv)
+------------------------------------------------------------------------------------------------
+System                                                    Accuracy  Macro-F1  Weighted-F1   95% CI
+Zero-shot v1 (particle rules)                               71.07%    0.5167       0.6701  +/-2.29
+Zero-shot v2 (improved rules)                               89.73%    0.8081       0.8958  +/-1.54
+Few-shot, curated JSON examples only (115)                  64.53%    0.5581       0.6688  +/-2.42
+Few-shot RAG v1 - original split (has leakage)              81.67%    0.7365       0.8114  +/-1.96
+Few-shot RAG v1 - leak-free reference                       81.13%    0.7272       0.8065  +/-1.98
+Few-shot kNN v2 (richer features, K=15)                     85.67%    0.8038       0.8579  +/-1.77
+Full model v2 (TF-IDF word+char+structure + LogReg)         95.47%    0.8808       0.9541  +/-1.05
+------------------------------------------------------------------------------------------------
+Full model v2 - additional metrics:
+  Normalized accuracy:                95.47%
+  Top-3 accuracy:                     99.13%
+  Grouped 5-fold CV on reference:     accuracy 95.60%  macro-F1 0.9272
+Zero-shot v2 rules on the reference set: 88.40% accuracy
+------------------------------------------------------------------------------------------------
+JSON asset checks:
+  curated examples: 115 | label mismatches vs dataset: 0 | inside test set: 0 | English-name mismatches vs mapping: 0
+  zero-shot v2 rule targets missing from mapping: none
+------------------------------------------------------------------------------------------------
+Per-intent report - Full model v2 (TF-IDF word+char+structure + LogReg)
+              precision    recall  f1-score   support
+
+       إعراب       0.93      1.00      0.96        13
+      اختيار       1.00      0.85      0.92        47
+     استدلال       0.89      1.00      0.94         8
+      اقتراح       0.88      0.93      0.91        98
+       تخطيط       0.97      1.00      0.99        33
+       ترتيب       1.00      1.00      1.00        10
+       تعريف       0.84      0.89      0.86        35
+       تفسير       0.99      1.00      0.99       254
+        تنبؤ       0.00      0.00      0.00         2
+        حساب       1.00      1.00      1.00        37
+         رأي       0.94      0.90      0.92       102
+         شرح       0.90      0.92      0.91       170
+    معلوماتي       0.97      0.97      0.97       639
+      مقارنة       0.96      0.96      0.96        52
+
+    accuracy                           0.95      1500
+   macro avg       0.88      0.89      0.88      1500
+weighted avg       0.95      0.95      0.95      1500
+
+Per-intent report - Zero-shot v2 (improved rules)
+              precision    recall  f1-score   support
+
+       إعراب       0.93      1.00      0.96        13
+      اختيار       0.62      0.96      0.75        47
+     استدلال       0.89      1.00      0.94         8
+      اقتراح       0.84      0.94      0.89        98
+       تخطيط       0.97      1.00      0.99        33
+       ترتيب       0.38      1.00      0.56        10
+       تعريف       0.90      0.80      0.85        35
+       تفسير       0.99      1.00      0.99       254
+        تنبؤ       0.00      0.00      0.00         2
+        حساب       1.00      1.00      1.00        37
+         رأي       0.94      0.50      0.65       102
+         شرح       0.91      0.85      0.88       170
+    معلوماتي       0.90      0.91      0.91       639
+      مقارنة       1.00      0.90      0.95        52
+
+    accuracy                           0.90      1500
+   macro avg       0.81      0.85      0.81      1500
+weighted avg       0.91      0.90      0.90      1500
+
+Per-intent report - Few-shot, curated JSON examples only (115)
+              precision    recall  f1-score   support
+
+       إعراب       0.34      1.00      0.51        13
+      اختيار       0.62      0.77      0.69        47
+     استدلال       0.15      1.00      0.26         8
+      اقتراح       0.61      0.82      0.70        98
+       تخطيط       0.45      1.00      0.62        33
+       ترتيب       0.29      1.00      0.44        10
+       تعريف       0.24      0.71      0.36        35
+       تفسير       0.90      0.77      0.83       254
+        تنبؤ       0.02      0.50      0.05         2
+        حساب       0.65      0.97      0.78        37
+         رأي       0.52      0.66      0.58       102
+         شرح       0.70      0.65      0.68       170
+    معلوماتي       0.97      0.47      0.64       639
+      مقارنة       0.53      0.96      0.68        52
+
+    accuracy                           0.65      1500
+   macro avg       0.50      0.81      0.56      1500
+weighted avg       0.80      0.65      0.67      1500
+
+Per-intent report - Few-shot kNN v2 (richer features, K=15)
+              precision    recall  f1-score   support
+
+       إعراب       0.93      1.00      0.96        13
+      اختيار       0.66      0.66      0.66        47
+     استدلال       0.64      0.88      0.74         8
+      اقتراح       0.77      0.90      0.83        98
+       تخطيط       0.77      1.00      0.87        33
+       ترتيب       0.77      1.00      0.87        10
+       تعريف       0.56      0.89      0.69        35
+       تفسير       0.93      0.85      0.89       254
+        تنبؤ       0.33      0.50      0.40         2
+        حساب       0.95      1.00      0.97        37
+         رأي       0.76      0.88      0.81       102
+         شرح       0.78      0.68      0.73       170
+    معلوماتي       0.93      0.88      0.90       639
+      مقارنة       0.89      0.98      0.94        52
+
+    accuracy                           0.86      1500
+   macro avg       0.76      0.86      0.80      1500
+weighted avg       0.87      0.86      0.86      1500
+
+Notes:
+ - 'تنبؤ' has 8 questions in the whole dataset (2 in the test set) and 'استدلال' 26 (8 in test),
+   so their F1 - and macro-F1 - swing a lot with a single question.
+ - Zero-shot v2 rules were written after looking at question-opening statistics of the dataset,
+   so its score is slightly optimistic (reference-set accuracy above vs test accuracy).
+Elapsed Time: 16.47 seconds
+================================================================================================
